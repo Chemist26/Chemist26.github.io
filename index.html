@@ -1,229 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg" data-lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio Website - Easy Tutorials</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/826eebedf0.js" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антоан Стойков – Java разработчик</title>
+<meta name="description" content="Антоан Стойков, Java разработчик от Ямбол. Създател на играта AwesomeQuest.">
+<meta property="og:title" content="Антоан Стойков – Java разработчик">
+<meta property="og:description" content="Влез в света на играта ми AwesomeQuest и виж какво правя.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chemist26.github.io/">
+<meta property="og:image" content="https://chemist26.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b1e">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/night.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Езикът се избира преди първото рисуване, за да не премигва страницата.
+  (function () {
+    var asked = new URLSearchParams(location.search).get('lang'), kept = null;
+    try { kept = localStorage.getItem('lang'); } catch (e) {}
+    var lang = asked === 'en' || asked === 'bg' ? asked : kept === 'en' ? 'en' : 'bg';
+    document.documentElement.lang = document.documentElement.dataset.lang = lang;
+    document.documentElement.classList.add('js');
+  })();
+</script>
 </head>
 <body>
-    <div id="header">
-        <div class="container">
-            <nav>
-                <img src="images/logo2.png" class="logo">
-                <ul id="sidemenu">
-                    <li><a href="#header">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <i class="fa-solid fa-circle-xmark" onclick="closemenu()"></i>
-                </ul>
-                <i class="fa-solid fa-bars" onclick="openmenu()"></i>
-            </nav>
-            <div class="header-text">
-                <p>Java Engineer</p>
-                <h1>Hi, I'm <span>Antoan</span><br>Stoykov from Bulgaria</h1>
-            </div>
-        </div>
+
+<a class="skip" href="#game"><span class="bg">Към съдържанието</span><span class="en" lang="en">Skip to content</span></a>
+
+<!-- ───────────── Нощ: Антоан зад гората на собствената си игра ───────────── -->
+<header class="world hero" id="top">
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <img class="aurora" src="img/aurora.webp" alt="" aria-hidden="true">
+
+  <nav class="bar" aria-label="Меню" data-en-label="Menu">
+    <a href="#game"><span class="bg">Играта</span><span class="en" lang="en">The game</span></a>
+    <a href="#about"><span class="bg">За мен</span><span class="en" lang="en">About</span></a>
+    <a href="#skills"><span class="bg">Технологии</span><span class="en" lang="en">Technologies</span></a>
+    <a href="#projects"><span class="bg">Проекти</span><span class="en" lang="en">Projects</span></a>
+    <a href="#contact"><span class="bg">Контакт</span><span class="en" lang="en">Contact</span></a>
+    <button class="lang" type="button" data-lang-switch><span class="bg" lang="en">English</span><span class="en" lang="bg">Български</span></button>
+  </nav>
+
+  <h1 class="title" data-d=".1"><span class="bg">Антоан Стойков</span><span class="en" lang="en">Antoan Stoykov</span></h1>
+  <p class="role" data-d=".1"><span class="bg">Java разработчик</span><span class="en" lang="en">Java developer</span></p>
+
+  <div class="set">
+    <img class="lay z-mountains" data-d=".18" src="img/night-mt.webp" alt="" aria-hidden="true">
+    <img class="lay z-giant" data-d=".34" src="img/antoan-night.webp" alt="Антоан Стойков, надвесен над гората от играта си" data-en-alt="Antoan Stoykov looming over the forest of his own game">
+    <img class="lay z-land" data-d=".62" src="img/night.webp" alt="" aria-hidden="true">
+    <img class="lay z-lamp" data-d=".62" data-lamp="fire" src="img/night-light.webp" alt="" aria-hidden="true">
+    <div class="lay z-folk" data-d=".74" aria-hidden="true">
+      <i class="toon kamen" style="--n:8;--img:url(img/kamen-talk.webp)"></i>
+      <i class="toon hero-toon" style="--n:12;--img:url(img/hero-idle.webp)"></i>
     </div>
-<!-- ----------------about---------------- -->
-<div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="images/antoan2.png">
-            </div>
-            <div class="about-col-2">
-                <h1 class="sub-tittle">About Me</h1>
-                <p>Passionate programmer / java enthusiast in the beginning of
-                    his career! I have experience in basic, fundamental and
-                    advanced programmming. Familiar with Eclipse, InteliJ,
-                    Visual Studio, Codeblocks, DevC++, GitBash. I'm creative and
-                    mostly a team player. Really easy getting along with someone
-                    and working in a team is a pleasure for me. Motivated for
-                    learning new stuff and gaining experience</p>
+    <img class="lay z-front" data-d="1.5" src="img/night-fg.webp" alt="" aria-hidden="true">
+  </div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="lantern" aria-hidden="true"></div>
 
-                <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links" onclick="opentab('education')">Education</p>
-                </div>
-                <div class="tab-contents active-tab" id="skills">
-                    <ul>
-                        <li><span>Backend Development</span><br>Maintaining and performing actions</li>
-                        <li><span>Web Development</span><br>Web app Development</li>
-                        <li><span>App Development</span><br>Building Android / iOS apps</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="experience">
-                    <ul>
-                        <li><span>Palfinger (3 months)
-                            Position: Engineering Intern</span><br>Completed a three-months internship within the engineering department of Palfinger</li>
-                        <li><span>Part-time site Development</span><br>Web app Development</li>
-                        <li><span>Part-time Game Development</span><br>Building Android/iOS apps</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="education">
-                    <ul>
-                        <li><span>2013 - 2018 High School Diploma</span><br>PGSA Kolio Ficheto High School - Yambol</li>
-                        <li><span>2018 - 2022 Bachelor’s Degree in Computer Science</span><br>Trakia University - Stara Zagora</li>
-                        <li><span>2023 - 2024 Quality Assurance course </span><br>Strypes</li>
+  <div class="talk" data-keys>
+    <img class="face" src="img/face-kamen.webp" alt="" width="130" height="130">
+    <strong class="who"><span class="bg">Бай Камен</span><span class="en" lang="en">Old Kamen</span></strong>
+    <p data-type>
+      <span class="bg">Виждаш ли оня големия зад гората? Това е <b>Антоан</b>. Той ни измисли. Какво да ти покажа?</span>
+      <span class="en" lang="en">See the big fellow behind the forest? That's <b>Antoan</b>. He made us up. What shall I show you?</span>
+    </p>
+    <ol class="answers">
+      <li><a href="#game"><span class="bg">Играта му</span><span class="en" lang="en">His game</span></a></li>
+      <li><a class="cv" href="cv/CV_Antoan_Stoykov_Java_Developer.pdf" data-en-href="cv/CV_Antoan_Stoykov_Java_Developer_EN.pdf" download><span class="bg">СВ-то му</span><span class="en" lang="en">His CV</span></a></li>
+      <li><a href="#contact"><span class="bg">Как да му пиша</span><span class="en" lang="en">How to reach him</span></a></li>
+    </ol>
+  </div>
+</header>
 
-                    </ul>
-                </div>
-            </div>
-        </div>
+<main>
+
+<!-- ───────────── Играта ───────────── -->
+<section class="game" id="game">
+  <svg class="hill" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C150 30 300 18 470 44S790 104 980 72s300-58 460-26v75H0z"/></svg>
+  <div class="wrap">
+    <div class="intro">
+      <h2><img src="img/logo.webp" alt="AwesomeQuest" width="1100" height="482"></h2>
+      <p class="lead">
+        <span class="bg">Приключение с пластилинени герои: пещерняк с фенер, пингвин без кораб и разказвач, който крие нещо. Всеки враг може да бъде победен. Или разбран.</span>
+        <span class="en" lang="en">An adventure with clay-like heroes: a caveman with a lantern, a penguin without a ship and a storyteller who is hiding something. Every enemy can be beaten. Or understood.</span>
+      </p>
     </div>
-</div>
 
-</div>
-<!-- ----------------services--------------- --->
-<div id="services">
-    <div class="container">
-        <h1 class="sub-tittle">My Services</h1>
-        <div class="services-list">
-            <div>
-                <i class="fa-solid fa-code"></i>
-                <h2>Web Design</h2>
-                <p>Whether you're a startup or a seasoned business, I can build custom websites that reflect your brand identity, drive engagement, and boost conversions. From sleek landing pages to robust e-commerce platforms, we've got you covered.</p>
-                <a href="#">Learn more</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-crop"></i>
-                <h2>UI/UX Design</h2>
-                <p>We believe in the power of user-centric design to enhance customer satisfaction and loyalty. Our UI/UX designers combine aesthetics with functionality to create intuitive interfaces that deliver an unforgettable user experience across all devices!</p>
-                <a href="#">Learn more</a>
-            </div>
-            <div>
-                <i class="fa-brands fa-app-store"></i>
-                <h2>App Design</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique molestiae eos sequi laborum omnis expedita laboriosam aut ad delectus sed eaque dignissimos, debitis quo dolorem? Nam quasi adipisci odit est.</p>
-                <a href="#">Learn more</a>
-            </div>
-        </div>
+    <figure class="screen">
+      <video controls playsinline preload="none" poster="img/poster.webp" data-bg-src="media/trailer-bg.mp4" data-en-src="media/trailer-en.mp4"></video>
+      <button class="play" type="button"><i aria-hidden="true"></i><span class="bg">Пусни трейлъра</span><span class="en" lang="en">Play the trailer</span></button>
+      <i class="toon snowman" style="--n:8;--img:url(img/snowman-happy.webp)" aria-hidden="true"></i>
+      <i class="toon cheer" style="--n:8;--img:url(img/hero-cheer.webp)" aria-hidden="true"></i>
+    </figure>
 
+    <div class="made">
+      <h3><span class="bg">Как е направена</span><span class="en" lang="en">How it is made</span></h3>
+      <div>
+        <p>
+          <span class="bg">Първата версия написах през януари 2024 г. на Java и Swing. Сегашната има шест глави и три финала и върви на компютър и на Android с един и същ Java код, без готов игрови двигател и без външни библиотеки. Дори музиката се създава от кода.</span>
+          <span class="en" lang="en">I wrote the first version in January 2024 in Java and Swing. The current one has six chapters and three endings, and runs on desktop and Android from the same Java code, with no game engine and no external libraries. Even the music is generated by the code.</span>
+        </p>
+        <p>
+          <span class="bg">Във версия 2 работих с AI асистент. Сега подготвям играта за Google Play.</span>
+          <span class="en" lang="en">I built version 2 with an AI assistant. Now I am preparing the game for Google Play.</span>
+        </p>
+        <p><a class="more" href="https://github.com/Chemist26/AwesomeQuest-game"><span class="bg">Кодът на първата версия</span><span class="en" lang="en">Code of the first version</span></a></p>
+      </div>
     </div>
-</div>
-<!-- --------------portfolio--------------- -->
-<div id="portfolio">
-    <div class="container">
-        <h1 class="sub-tittle">My Work</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/work-1.png">
-                <div class="layer">
-                    <h3>Social Media App</h3>
-                    <p>The app connects you yo the talented people around the world.
-                        Download it from play store.</p>
-                        <a href="#"><i class="fa-solid fa-link"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/game.png">
-                <div class="layer">
-                    <h3>Game App</h3>
-                    <p>The app connects you to talented people around the world.
-                        Download it from play store.</p>
-                        <a href="#"><i class="fa-solid fa-link"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-3.png">
-                <div class="layer">
-                    <h3>Online Shopping App</h3>
-                    <p>The app connects you yo the talented people around the world.
-                        Download it from play store.</p>
-                        <a href="#"><i class="fa-solid fa-link"></i></a>
-                </div>
-            </div>
-        </div>
-        <a href="#" class="btn">See more</a>
+  </div>
+
+  <ul class="shots" tabindex="0" aria-label="Кадри от играта" data-en-label="Screenshots of the game">
+    <li><img src="img/shot-bg-1.webp" data-en-src="img/shot-en-1.webp" alt="" width="1000" height="562" loading="lazy"><span class="bg">Дуел в ритъм със Снежко</span><span class="en" lang="en">A duel in rhythm with the snowman</span></li>
+    <li><img src="img/shot-bg-2.webp" data-en-src="img/shot-en-2.webp" alt="" width="1000" height="562" loading="lazy"><span class="bg">Пещерата се вижда само на фенер</span><span class="en" lang="en">The cave, lit only by your lantern</span></li>
+    <li><img src="img/shot-bg-3.webp" data-en-src="img/shot-en-3.webp" alt="" width="1000" height="562" loading="lazy"><span class="bg">Риболов в ледената долина</span><span class="en" lang="en">Fishing in the frozen vale</span></li>
+    <li><img src="img/shot-bg-4.webp" data-en-src="img/shot-en-4.webp" alt="" width="1000" height="562" loading="lazy"><span class="bg">Мелодия, която отваря врата</span><span class="en" lang="en">A melody that opens a door</span></li>
+    <li><img src="img/shot-bg-5.webp" data-en-src="img/shot-en-5.webp" alt="" width="1000" height="562" loading="lazy"><span class="bg">Господарят на подземието</span><span class="en" lang="en">The Master Below</span></li>
+  </ul>
+</section>
+
+<!-- ───────────── За мен: вътре в хижата ───────────── -->
+<section class="world room" id="about">
+  <div class="set" aria-hidden="true">
+    <img class="lay" data-d=".2" src="img/room.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-lamp="fire" src="img/room-fire.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-lamp="candle" src="img/room-candle.webp" alt="" loading="lazy">
+  </div>
+  <div class="page">
+    <img class="portrait" src="img/antoan-portrait.webp" alt="Портрет на Антоан Стойков" data-en-alt="Portrait of Antoan Stoykov" width="760" height="900" loading="lazy">
+    <h2><span class="bg">За мен</span><span class="en" lang="en">About me</span></h2>
+    <p>
+      <span class="bg">Инженер съм по автоматика и компютърни системи, а програмирам най-вече на Java.</span>
+      <span class="en" lang="en">I am an automation and computer systems engineer, and I program mostly in Java.</span>
+    </p>
+    <p>
+      <span class="bg">От почти три години работя с клиенти. Там се научих да намирам причината за проблема и да обяснявам решението ясно. Говоря български, английски и немски.</span>
+      <span class="en" lang="en">For almost three years I have worked with customers. That taught me to find the cause of a problem and to explain the solution clearly. I speak Bulgarian, English and German.</span>
+    </p>
+    <ol class="path">
+      <li><b>2022</b><span class="bg">Бакалавър, „Автоматика и компютърни системи“, Тракийски университет</span><span class="en" lang="en">Bachelor’s degree, Automation and Computer Systems, Trakia University</span></li>
+      <li><b>2022</b><span class="bg">Стаж в инженерния отдел на Palfinger</span><span class="en" lang="en">Internship in the engineering department of Palfinger</span></li>
+      <li><b>2023</b><span class="bg"><a href="https://github.com/Chemist26/-/blob/00afe40cd3605bf8d5bef683d60221eef6e349f2/Antoan.png">Сертификат Feature Integrator</a>, Strypes Lab</span><span class="en" lang="en"><a href="https://github.com/Chemist26/-/blob/00afe40cd3605bf8d5bef683d60221eef6e349f2/Antoan.png">Feature Integrator certificate</a>, Strypes Lab</span></li>
+      <li><b>2024</b><span class="bg">Първата версия на AwesomeQuest</span><span class="en" lang="en">First version of AwesomeQuest</span></li>
+    </ol>
+    <p>
+      <span class="bg">Извън кода: шах, фитнес и книги.</span>
+      <span class="en" lang="en">Away from the code: chess, fitness and books.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ───────────── Технологии: петте кристала ───────────── -->
+<section class="world cave" id="skills">
+  <div class="set">
+    <img class="lay" data-d=".2" src="img/cave.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="1" src="img/cave-1.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="2" src="img/cave-2.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="3" src="img/cave-3.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="4" src="img/cave-4.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="5" src="img/cave-5.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".2" data-gem="6" src="img/cave-6.webp" alt="" loading="lazy">
+    <i class="toon bat" style="--n:8;--img:url(img/bat-fly.webp)" aria-hidden="true"></i>
+    <span class="spot" data-touch="1" style="left:18%;top:50%;width:10%;height:33%"></span>
+    <span class="spot" data-touch="2" style="left:31%;top:50%;width:9%;height:28%"></span>
+    <span class="spot" data-touch="3" style="left:45.5%;top:14%;width:8%;height:17%"></span>
+    <span class="spot" data-touch="4" style="left:60%;top:50%;width:9%;height:28%"></span>
+    <span class="spot" data-touch="5" style="left:71.5%;top:49%;width:10%;height:34%"></span>
+  </div>
+
+  <div class="cave-head">
+    <h2><span class="bg">Технологии</span><span class="en" lang="en">Technologies</span></h2>
+    <p class="hint">
+      <span class="bg">Пет кристала, пет групи умения. Докосни ги и виж какво ще стане с вратата.</span>
+      <span class="en" lang="en">Five crystals, five groups of skills. Touch them and see what happens to the door.</span>
+    </p>
+  </div>
+
+  <ul class="gems">
+    <li style="--c:#ff6b74"><button type="button" data-touch="1" aria-pressed="false">Java</button><p>Spring Boot, Spring MVC, Hibernate, Swing, JavaFX, Maven</p></li>
+    <li style="--c:#ffd84a"><button type="button" data-touch="2" aria-pressed="false"><span class="bg">Други езици</span><span class="en" lang="en">Other languages</span></button><p>C#, C++, JavaScript, SQL</p></li>
+    <li style="--c:#4fe6a0"><button type="button" data-touch="3" aria-pressed="false"><span class="bg">Уеб</span><span class="en" lang="en">Web</span></button><p>HTML, CSS, JavaScript</p></li>
+    <li style="--c:#58cdf7"><button type="button" data-touch="4" aria-pressed="false"><span class="bg">Бази данни</span><span class="en" lang="en">Databases</span></button><p>MySQL, PostgreSQL</p></li>
+    <li style="--c:#c99bff"><button type="button" data-touch="5" aria-pressed="false"><span class="bg">Инструменти</span><span class="en" lang="en">Tools</span></button><p>Git, IntelliJ IDEA, Eclipse, Visual Studio, Bash, PowerShell, Linux, Claude</p></li>
+  </ul>
+
+  <div class="opened" role="status" hidden>
+    <p><span class="bg">Вратата се отвори. Вътре имаше едно СВ.</span><span class="en" lang="en">The door has opened. There was a CV inside.</span></p>
+    <a class="plank cv" href="cv/CV_Antoan_Stoykov_Java_Developer.pdf" data-en-href="cv/CV_Antoan_Stoykov_Java_Developer_EN.pdf" download><span class="bg">Вземи го</span><span class="en" lang="en">Take it</span></a>
+  </div>
+</section>
+
+<!-- ───────────── Други проекти ───────────── -->
+<section class="projects" id="projects">
+  <svg class="mouth" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V44C1437 47 1427 53 1420 62C1413 71 1407 99 1400 99C1393 99 1387 65 1380 61C1373 58 1367 63 1360 77C1353 91 1347 133 1340 146C1333 159 1327 163 1320 155C1313 146 1307 109 1300 95C1293 80 1287 73 1280 66C1273 59 1267 56 1260 52C1253 49 1247 45 1240 44C1233 42 1227 39 1220 42C1213 45 1207 55 1200 63C1193 72 1187 97 1180 92C1173 88 1167 50 1160 37C1153 25 1147 21 1140 19C1133 17 1127 22 1120 25C1113 28 1107 33 1100 35C1093 38 1087 40 1080 40C1073 40 1067 38 1060 37C1053 36 1047 31 1040 34C1033 38 1027 54 1020 58C1013 63 1007 66 1000 63C993 60 987 44 980 42C973 40 967 43 960 53C953 63 947 98 940 103C933 107 927 91 920 81C913 71 907 49 900 43C893 38 887 46 880 48C873 49 867 52 860 53C853 55 847 50 840 56C833 61 827 81 820 87C813 92 807 89 800 87C793 85 787 78 780 76C773 73 767 76 760 75C753 73 747 68 740 65C733 61 727 56 720 53C713 50 707 48 700 48C693 48 687 47 680 55C673 63 667 93 660 95C653 97 647 76 640 66C633 56 627 40 620 35C613 30 607 33 600 35C593 36 587 40 580 42C573 45 567 48 560 49C553 50 547 50 540 48C533 46 527 41 520 40C513 40 507 35 500 46C493 56 487 91 480 102C473 114 467 124 460 115C453 106 447 64 440 49C433 35 427 29 420 29C413 28 407 49 400 48C393 46 387 25 380 22C373 20 367 28 360 31C353 34 347 40 340 42C333 45 327 46 320 47C313 48 307 47 300 48C293 50 287 48 280 54C273 60 267 70 260 83C253 97 247 135 240 137C233 139 227 110 220 96C213 83 207 65 200 57C193 48 187 49 180 47C173 46 167 47 160 48C153 49 147 52 140 53C133 54 127 52 120 56C113 60 107 70 100 76C93 81 87 93 80 90C73 87 67 63 60 58C53 53 47 60 40 61C33 62 27 65 20 64C13 63 3 58 0 57z"/></svg>
+  <div class="wrap">
+    <h2><span class="bg">Още неща, които направих</span><span class="en" lang="en">More things I have made</span></h2>
+
+    <article class="shop">
+      <a class="shot" href="https://medotravninata.com/"><img src="img/shop.webp" alt="Началната страница на онлайн магазина „Мед от равнината“" data-en-alt="Home page of the online shop Med ot ravninata" width="1378" height="827" loading="lazy"></a>
+      <div>
+        <h3><span class="bg">Мед от равнината</span><span class="en" lang="en">Honey from the plain</span></h3>
+        <p>
+          <span class="bg">Онлайн магазинът на семейната ни ферма. Количка, цена на доставката според куриера и теглото, поръчки и наличности. HTML, CSS, JavaScript и PHP, с помощта на AI асистент.</span>
+          <span class="en" lang="en">The online shop of our family farm. A cart, delivery costs by courier and weight, orders and stock. HTML, CSS, JavaScript and PHP, with the help of an AI assistant.</span>
+        </p>
+        <p><a class="more" href="https://medotravninata.com/">medotravninata.com</a></p>
+      </div>
+    </article>
+
+    <div class="small">
+      <article>
+        <h3><span class="bg">Уеб приложение със Spring Boot</span><span class="en" lang="en">Web application with Spring Boot</span></h3>
+        <p><span class="bg">Учебен проект със Spring MVC, Spring Data JPA и MySQL.</span><span class="en" lang="en">A learning project with Spring MVC, Spring Data JPA and MySQL.</span></p>
+        <p><a class="more" href="https://github.com/Chemist26/Spring-boot"><span class="bg">Код в GitHub</span><span class="en" lang="en">Code on GitHub</span></a></p>
+      </article>
+      <article>
+        <h3><span class="bg">Калкулатор и малки игри</span><span class="en" lang="en">A calculator and small games</span></h3>
+        <p><span class="bg">Калкулатор с анимации на JavaFX, Flappy Bird и игра с бисквитка на Swing.</span><span class="en" lang="en">An animated JavaFX calculator, Flappy Bird and a cookie clicker in Swing.</span></p>
+        <p><a class="more" href="https://github.com/Chemist26?tab=repositories"><span class="bg">Всичко в GitHub</span><span class="en" lang="en">Everything on GitHub</span></a></p>
+      </article>
     </div>
-</div>
-<!-- ------------------contact------------------ -->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-tittle">Contact Me</h1>
-                <p><i class="fa-solid fa-envelope-circle-check"></i> stoikovantoan@gmail.com</p>
-                <p><i class="fa-solid fa-phone"></i> +359877305179</p>
-                <div class="social-icons">
-                    <a href="https://facebook.com/antoan.stoikov.3/"><i class="fa-brands fa-facebook"></i></a>
-                    <a href=""><i class="fa-brands fa-discord"></i></a>
-                    <a href="https://www.instagram.com/antoaaannn/"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/antoan-stoikov/"><i class="fa-brands fa-linkedin"></i></a>
-                </div>
-                <a href="images/CV_Antoan_programming.pdf" download class="btn btn2">Download CV</a>
-            </div>
-            <div class="contact-right">
-                <form name="submit-to-google-sheet">
-                    <input type="text"  name="Name" placeholder="Your Name" required>
-                    <input type="email" name="Email" placeholder="Your Email" required>
-                    <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                    <button type="submit" class="btn btn2">Submit</button>
-                </form>
-                <span id="msg"></span>
-            </div>
-        </div>
+  </div>
+</section>
+
+<!-- ───────────── Контакт: същата хижа, но вече се зазорява ───────────── -->
+<section class="world dawn" id="contact">
+  <div class="sky" aria-hidden="true"></div>
+  <h2 class="title" data-d=".1"><span class="bg">Пиши ми</span><span class="en" lang="en">Write to me</span></h2>
+  <div class="set" aria-hidden="true">
+    <img class="lay z-mountains" data-d=".18" src="img/dusk-mt.webp" alt="" loading="lazy">
+    <img class="lay z-land" data-d=".62" src="img/dusk.webp" alt="" loading="lazy">
+    <img class="lay z-lamp" data-d=".62" data-lamp="fire" src="img/dusk-light.webp" alt="" loading="lazy">
+    <div class="lay z-folk" data-d=".74">
+      <i class="toon perko" style="--n:8;--img:url(img/finn-talk.webp)"></i>
     </div>
-    <div class="copyright">
-        <p>Copyright <i class="fa-solid fa-copyright"></i> 2023 Antoan.</p>
-    </div>
-</div>
+    <img class="lay z-front" data-d="1.5" src="img/dusk-fg.webp" alt="" loading="lazy">
+  </div>
+  <canvas class="snow" data-few aria-hidden="true"></canvas>
 
+  <div class="talk">
+    <img class="face" src="img/face-perko.webp" alt="" width="130" height="130" loading="lazy">
+    <strong class="who"><span class="bg">Капитан Перко</span><span class="en" lang="en">Captain Finn</span></strong>
+    <p data-type>
+      <span class="bg">Пощата тръгва веднага, лейтенанте! За работа, за проект или само за поздрав.</span>
+      <span class="en" lang="en">The mail leaves at once, lieutenant! For a job, for a project or just to say hello.</span>
+    </p>
+    <ul class="ways">
+      <li><a href="mailto:stoikovantoan@gmail.com">stoikovantoan@gmail.com</a> <button type="button" class="copy" data-copy="stoikovantoan@gmail.com"><span class="bg">Копирай</span><span class="en" lang="en">Copy</span></button></li>
+      <li><a href="tel:+359877305179">+359 87 730 5179</a></li>
+      <li><a href="https://github.com/Chemist26">github.com/Chemist26</a></li>
+      <li><a class="cv" href="cv/CV_Antoan_Stoykov_Java_Developer.pdf" data-en-href="cv/CV_Antoan_Stoykov_Java_Developer_EN.pdf" download><span class="bg">Свали СВ (PDF)</span><span class="en" lang="en">Download CV (PDF)</span></a></li>
+    </ul>
+  </div>
+</section>
 
+</main>
 
+<footer class="foot">
+  <p>© 2026 <span class="bg">Антоан Стойков</span><span class="en" lang="en">Antoan Stoykov</span></p>
+  <p><span class="bg">Сцените и героите са от AwesomeQuest.</span><span class="en" lang="en">Scenes and characters are from AwesomeQuest.</span></p>
+  <p><a href="#top"><span class="bg">Обратно в нощта</span><span class="en" lang="en">Back to the night</span></a></p>
+</footer>
 
-<script>
-
-var tablinks = document.getElementsByClassName("tab-links");
-var tabcontents = document.getElementsByClassName("tab-contents");
-
-function opentab(tabname){
-    for (tablink of tablinks){
-        tablink.classList.remove("active-link");
-    }
-    for (tabconent of tabcontents){
-        tabconent.classList.remove("active-tab");
-    }
-    event.currentTarget.classList.add("active-link");
-    document.getElementById(tabname).classList.add("active-tab");
-}
-
-</script>
-
-<script>
-
-   var sidemenu = document.getElementById("sidemenu");
-
-   function openmenu(){
-      sidemenu.style.right = "0";
-   }
-   function closemenu(){
-      sidemenu.style.right = "-200px";
-   }
-
-</script>
-<script>
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbyjCTxBTEXIT93Xtsqz02t-Ju099UG5op17oyJ4CvQeVXnVhkAuLLtGNympqe5YBT9knA/exec'
-    const form = document.forms['submit-to-google-sheet']
-    const msg = document.getElementById("msg")
-  
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => {
-            msg.innerHTML = "Message sent successfully"
-            setTimeout(function(){
-                msg.innerHTML = ""
-            }, 5000)
-            form.reset()
-        })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
+<script src="main.js"></script>
 </body>
-</html> 
+</html>
