@@ -22,6 +22,8 @@
 | `cv` | СВ на български и английски |
 | `fonts` | Bitter и Source Sans 3 (SIL Open Font License) |
 
+При промяна в `style.css` или `main.js` вдигни числото след `?v=` в `index.html`. Иначе браузърите показват стария файл до десет минути.
+
 Нов текст се пише двойно: `<span class="bg">` и `<span class="en" lang="en">`.
 
 Направен с помощта на AI асистент (Claude).
