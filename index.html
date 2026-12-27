@@ -16,7 +16,7 @@
 <link rel="preload" href="fonts/bitter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/night.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
   // Езикът се избира преди първото рисуване, за да не премигва страницата.
   (function () {
@@ -54,7 +54,10 @@
     <img class="lay z-mountains" data-d=".18" src="img/night-mt.webp" alt="" aria-hidden="true">
     <img class="lay z-giant" data-d=".34" src="img/antoan-night.webp" alt="Антоан Стойков, надвесен над гората от играта си" data-en-alt="Antoan Stoykov looming over the forest of his own game">
     <img class="lay z-land" data-d=".62" src="img/night.webp" alt="" aria-hidden="true">
-    <img class="lay z-lamp" data-d=".62" data-lamp="fire" src="img/night-light.webp" alt="" aria-hidden="true">
+    <picture aria-hidden="true">
+      <source media="not all and (hover:hover) and (pointer:fine)" srcset="img/night-light-phone.webp">
+      <img class="lay z-lamp" data-d=".62" data-lamp="fire" src="img/night-light.webp" alt="">
+    </picture>
     <div class="lay z-folk" data-d=".74" aria-hidden="true">
       <i class="toon kamen" style="--n:8;--img:url(img/kamen-talk.webp)"></i>
       <i class="toon hero-toon" style="--n:12;--img:url(img/hero-idle.webp)"></i>
@@ -268,6 +271,6 @@
   <p><a href="#top"><span class="bg">Обратно в нощта</span><span class="en" lang="en">Back to the night</span></a></p>
 </footer>
 
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

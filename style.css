@@ -43,15 +43,15 @@ h3{font-weight:700;font-size:clamp(23px,2vw,32px);line-height:1.18}
 
 /* ── Светът: пластове на различна дълбочина ── */
 .world{position:relative;isolation:isolate;overflow:hidden}
-.set{position:absolute;bottom:0;aspect-ratio:2400/1080;width:var(--w);left:clamp(100vw - var(--w),calc(var(--at,.5)*(100vw - var(--w))),0px)}
-.lay{position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:5;scale:1.035}
-.near .lay{will-change:transform}   /* паметта на видеокартата само за сцената пред нас */
+.set{--left:clamp(100vw - var(--w),calc(var(--at,.5)*(100vw - var(--w))),0px);position:absolute;bottom:0;aspect-ratio:2400/1080;width:var(--w);left:var(--left)}
+.lay{--grow:1.035;position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:5;scale:var(--grow)}
+@media (hover:hover) and (pointer:fine){.near .lay{will-change:transform}}   /* паметта на видеокартата само за сцената пред нас */
 .z-mountains{z-index:2}
 .z-giant{z-index:4}
 .z-land{z-index:5}
 .z-lamp{z-index:6;mix-blend-mode:screen}
 .z-folk{z-index:7}
-.z-front{z-index:8;scale:1.09;clip-path:inset(46% 0 0)}
+.z-front{--grow:1.09;--cut:46%;z-index:8;clip-path:inset(var(--cut) 0 0)}
 .sky,.stars,.snow,.lantern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky{z-index:0}
 .stars{z-index:0}
@@ -136,8 +136,8 @@ main,.foot{position:relative;z-index:1}
 
 /* ── Кристалите ── */
 .cave{--w:max(100vw,1080px);background:var(--rock);color:#d9d6f3;padding-bottom:clamp(110px,12vw,190px)}
-.cave .set{position:relative;bottom:auto;left:calc((100vw - var(--w))/2)}
-.cave .lay{scale:1.02}
+.cave .set{position:relative;bottom:auto}
+.cave .lay{--grow:1.02}
 .cave .set::after{content:"";position:absolute;z-index:8;inset:70% -1px -34px;background:linear-gradient(transparent,var(--rock) 84%);pointer-events:none}
 .cave [data-gem]{opacity:0;transition:opacity .7s}
 .cave [data-gem].on{opacity:1}
@@ -191,9 +191,10 @@ main,.foot{position:relative;z-index:1}
   .hero .set{bottom:auto;top:var(--set-top)}
   .hero .sky{background:linear-gradient(#070b1e,#112246 24%,#2a5068 46%,#5f8cc4 60%,var(--night-snow))}
   .aurora{height:46%}
-  .talk,.dawn .talk{position:relative;left:auto;bottom:auto;margin:0 auto}
+  .hero .talk{position:relative;left:auto;bottom:auto;margin:0 auto}
 }
 @media (max-width:899px){
+  .dawn .talk{position:relative;left:auto;bottom:auto;margin:0 auto}
   .bar{padding-top:14px}
   .bar a{display:none}
   .intro,.made,.shop,.small{grid-template-columns:1fr}
@@ -226,6 +227,26 @@ main,.foot{position:relative;z-index:1}
   .play i::after{border-width:8px;border-left-width:13px;margin-left:12px}
   .screen video{border-width:5px;border-radius:14px}
   .gems li{grid-template-columns:1fr}
+}
+
+/* ── Телефон и таблет ──
+   Всеки движещ се пласт заема памет във видеокартата, а тук тя е малко. Не стигне ли, браузърът пропуска
+   парчета от картините, например половин лице след скрол. Затова мърдат само Антоан, огънят в хижата и
+   малките герои, а останалото е една неподвижна картина. */
+@media not all and (hover:hover) and (pointer:fine){
+  .near .z-giant,.near .toon{will-change:transform}
+  .room.near .z-lamp{will-change:opacity}
+  .room .z-lamp{clip-path:inset(0 1.7%)}
+  .aurora{animation:none}
+  .lantern{display:none}
+  .hero .z-lamp{mix-blend-mode:normal}     /* night-light-phone.webp е прозрачна и не иска собствен пласт */
+  @media (max-aspect-ratio:13/10),(max-width:899px){
+    .hero .z-folk{display:none}     /* зад кутията с реплики са */
+    /* от пластовете пред Антоан остава само това, което се вижда на екрана */
+    .hero .set{--half:calc(var(--w)/2)}
+    .hero :is(.z-land,.z-lamp,.z-front){clip-path:inset(var(--cut,0) calc(var(--half) - (100vw - var(--left) - var(--half))/var(--grow) - .5px) 0 calc(var(--half) - (var(--half) + var(--left))/var(--grow) - .5px))}
+  }
+  @media (max-width:560px){.dawn .z-folk{display:none}}     /* и той е зад кутията */
 }
 
 /* Който предпочита спокойна страница, получава спокойна страница. */

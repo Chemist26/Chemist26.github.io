@@ -2,7 +2,8 @@
 
    Всяка сцена (.world) е сглобена от пластове на различна дълбочина (data-d).
    Когато мишката или страницата се движи, близките пластове се местят повече от далечните
-   и плоските картини изглеждат като макет, в който можеш да надникнеш. */
+   и плоските картини изглеждат като макет, в който можеш да надникнеш.
+   На телефон се движи само Антоан: за повече пластове паметта на видеокартата не стига. */
 
 (function () {
   'use strict';
@@ -14,6 +15,7 @@
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');          // човекът е поискал по-малко движение
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');       // има истинска мишка, не пръст
+  const pinned = matchMedia('(min-width: 900px) and (min-aspect-ratio: 13/10)');   // първата сцена стои на място, както в style.css
 
 
   /* ── Език ──
@@ -55,9 +57,10 @@
     }
 
     resize() {
-      const density = Math.min(devicePixelRatio || 1, 1.5);
-      this.w = this.canvas.clientWidth;
-      this.h = this.canvas.clientHeight;
+      const density = Math.min(devicePixelRatio || 1, 1.5), { clientWidth, clientHeight } = this.canvas;
+      if (clientWidth === this.w && clientHeight === this.h) return;   // на телефон само се е скрила адресната лента
+      this.w = clientWidth;
+      this.h = clientHeight;
       this.canvas.width = this.w * density;
       this.canvas.height = this.h * density;
       this.ctx.setTransform(density, 0, 0, density, 0, 0);
@@ -98,7 +101,7 @@
 
   function drawStars(canvas) {
     const density = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });   // неподвижна картина, без собствен пласт
     canvas.width = w * density;
     canvas.height = h * density;
     ctx.scale(density, density);
@@ -125,8 +128,8 @@
     constructor(el) {
       this.el = el;
       this.isHero = el.classList.contains('hero');
-      this.layers = $$('[data-d]', el).map(node => ({ node, depth: Number(node.dataset.d) }));
-      this.lamps = $$('[data-lamp]', el).map((node, i) => ({ node, shift: i * 2.4 }));
+      this.layers = $$(mouse.matches ? '[data-d]' : '.z-giant', el).map(node => ({ node, depth: Number(node.dataset.d) }));
+      this.lamps = $$(mouse.matches || el.classList.contains('room') ? '[data-lamp]' : 'none', el).map((node, i) => ({ node, shift: i * 2.4 }));
       this.snow = $('.snow', el) ? new Snow($('.snow', el)) : null;
       this.x = 0;                   // накъде гледа камерата сега
       this.y = 0;
@@ -144,9 +147,9 @@
       if (this.snow) this.snow.draw(time, calm.matches ? 0 : dt, this.x);
     }
 
-    // Първата сцена стои на място, докато страницата я покрива. Покрита сцена не се рисува.
+    // На широк екран първата сцена стои на място, докато страницата я покрива. Покрита сцена не се рисува.
     hideIfCovered() {
-      const covered = scrollY > this.el.offsetHeight * 1.12;
+      const covered = pinned.matches && scrollY > this.el.offsetHeight * 1.12;
       this.el.style.visibility = covered ? 'hidden' : '';
       return covered;
     }
